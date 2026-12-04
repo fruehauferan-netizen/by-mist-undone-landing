@@ -37,17 +37,18 @@ const CORDS = ["M95.0,0.0 L96.1,6.7 L97.6,13.3 L99.4,19.8 L101.5,26.2 L103.8,32.
 function cordsSvg(i, assetBase, uid, animate = true, cut = false) {
   const begin = `-${(i * 0.73).toFixed(2)}s`;
   const rope = `bmu-rope-${uid}`, metal = `bmu-cmetal-${uid}`, ball = `bmu-cball-${uid}`;
-  const defs = `<defs>
-    <pattern id="${rope}" patternUnits="userSpaceOnUse" width="153" height="102">
+  const mkDefs = u => `<defs>
+    <pattern id="bmu-rope-${u}" patternUnits="userSpaceOnUse" width="153" height="102">
       <image href="${assetBase}/rope.webp" width="153" height="102" preserveAspectRatio="none"/></pattern>
-    <pattern id="${metal}" patternUnits="userSpaceOnUse" width="256" height="184">
+    <pattern id="bmu-cmetal-${u}" patternUnits="userSpaceOnUse" width="256" height="184">
       <image href="${assetBase}/metal-gold.webp" width="256" height="184" preserveAspectRatio="none"/></pattern>
-    <radialGradient id="${ball}" cx=".5" cy=".5" r=".5" fx=".34" fy=".28">
+    <radialGradient id="bmu-cball-${u}" cx=".5" cy=".5" r=".5" fx=".34" fy=".28">
       <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".07" stop-color="#fff4d0" stop-opacity=".85"/>
       <stop offset=".2" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#2a1606" stop-opacity=".12"/>
       <stop offset=".74" stop-color="#1a0c04" stop-opacity=".6"/><stop offset=".86" stop-color="#ffe2a0" stop-opacity=".45"/>
       <stop offset=".95" stop-color="#3a1f06" stop-opacity=".55"/><stop offset="1" stop-color="#140802" stop-opacity=".85"/></radialGradient>
   </defs>`;
+  const defs = mkDefs(uid);
   if (cut) {
     // severed: a short limp stub with a frayed end hangs from each knot; the cut-off tails hang still below
     return `<svg class="bmu-cords is-cut" viewBox="0 0 560 300" aria-hidden="true">${defs}${[95, 205].map((x, k) => {
@@ -63,17 +64,23 @@ function cordsSvg(i, assetBase, uid, animate = true, cut = false) {
         + `<circle cx="${x}" cy="3" r="7" fill="url(#${metal})" stroke="#2a1404" stroke-width="1.2"/><circle cx="${x}" cy="3" r="7" fill="url(#${ball})"/>`;
     }).join("")}</svg>`;
   }
-  return `<svg class="bmu-cords" viewBox="0 0 560 300" aria-hidden="true">${defs}${CORDS.map((d, k) => {
+  // Each cord is drawn once into its own layer; the graphics card swings and ripples it (no per-frame redraw).
+  return `<div class="bmu-cords" aria-hidden="true">${CORDS.map((d, k) => {
     const first = d.split(";")[0];
-    const anim = animate ? `<animate attributeName="d" dur="${(5.2 + k * 0.7).toFixed(1)}s" begin="${begin}" repeatCount="indefinite" values="${d}"/>` : "";
-    const x = k ? 205 : 95;
-    return `<path class="cord" d="${first}" pathLength="100">${anim}</path>`
-      + `<path class="cord-rope" d="${first}" pathLength="100" stroke="url(#${rope})">${anim}</path>`
-      + `<path class="tassel" d="${first}" pathLength="100">${anim}</path>`
-      + `<path class="tassel-rope" d="${first}" pathLength="100" stroke="url(#${rope})">${anim}</path>`
-      + `<circle cx="${x}" cy="3" r="7" fill="url(#${metal})" stroke="#2a1404" stroke-width="1.2"/><circle cx="${x}" cy="3" r="7" fill="url(#${ball})"/>`
-      + `<ellipse cx="${x - 2.3}" cy=".4" rx="1.5" ry=".95" fill="#fff" opacity=".9" transform="rotate(-30 ${x - 2.3} .4)"/>`;
-  }).join("")}</svg>`;
+    const x = k ? 205 : 95, u = `${uid}-${k}`;
+    const svg = `<svg viewBox="0 0 560 300">${mkDefs(u)}`
+      + `<path class="cord" d="${first}" pathLength="100"/>`
+      + `<path class="cord-rope" d="${first}" pathLength="100" stroke="url(#bmu-rope-${u})"/>`
+      + `<path class="tassel" d="${first}" pathLength="100"/>`
+      + `<path class="tassel-rope" d="${first}" pathLength="100" stroke="url(#bmu-rope-${u})"/>`
+      + `<circle cx="${x}" cy="3" r="7" fill="url(#bmu-cmetal-${u})" stroke="#2a1404" stroke-width="1.2"/><circle cx="${x}" cy="3" r="7" fill="url(#bmu-cball-${u})"/>`
+      + `<ellipse cx="${x - 2.3}" cy=".4" rx="1.5" ry=".95" fill="#fff" opacity=".9" transform="rotate(-30 ${x - 2.3} .4)"/></svg>`;
+    const ox = `--ox:${(x / 560 * 100).toFixed(2)}%`;
+    const t = (sec, off) => `animation-duration:${sec.toFixed(2)}s;animation-delay:-${(i * 0.73 + off).toFixed(2)}s`;
+    return animate
+      ? `<i class="cord-swing is-anim" style="${ox};${t(5.2 + k * 0.7, k * 1.3)}"><i class="cord-wave is-anim" style="${ox};${t(3.1 + k * 0.45, k * 0.6)}">${svg}</i></i>`
+      : `<i class="cord-swing" style="${ox}"><i class="cord-wave" style="${ox}">${svg}</i></i>`;
+  }).join("")}</div>`;
 }
 
 /**
@@ -88,19 +95,24 @@ function flameSvg(state, seed, k, animate = true) {
   // pseudo-random but stable per card + lamp
   const r = n => { const x = Math.sin((seed + 1) * 12.9898 + k * 78.233 + n * 37.719) * 43758.5453; return x - Math.floor(x); };
   const base = state === "ghost" ? 1.9 : 1.05;                    // ghost fire moves slower, heavier
+  // Each layer is drawn once into its own layer; the graphics card stretches and leans it (no per-frame redraw).
   const layer = (cls, key, n) => {
     const dur = (base * (0.85 + r(n) * 0.5)).toFixed(2);
     const begin = (-r(n + 3) * 3).toFixed(2);
     const first = FLAME[key].slice(0, FLAME[key].indexOf(";"));
-    const anim = animate ? `<animate attributeName="d" dur="${dur}s" begin="${begin}s" repeatCount="indefinite" values="${FLAME[key]}"/>` : "";
-    return `<path class="${cls}" d="${first}">${anim}</path>`;
+    const svg = `<svg class="flame-svg" viewBox="0 0 40 64" preserveAspectRatio="xMidYMax meet"><path class="${cls}" d="${first}"/></svg>`;
+    return animate
+      ? `<span class="fl fl-${cls} is-anim" style="animation-duration:${dur}s;animation-delay:${begin}s">${svg}</span>`
+      : `<span class="fl fl-${cls}">${svg}</span>`;
   };
   const ember = n => {
-    const x = (14 + r(n + 7) * 12).toFixed(1), d = (1.6 + r(n + 9) * 1.8).toFixed(2), b = (-r(n + 11) * 4).toFixed(2);
-    return `<circle class="ember" cx="${x}" cy="20" r="${(0.7 + r(n + 13) * 0.6).toFixed(2)}" style="animation-duration:${d}s;animation-delay:${b}s"/>`;
+    const rad = 0.7 + r(n + 13) * 0.6, size = rad * 2;                   // in flame units (flame is 40 × 64)
+    const x = 14 + r(n + 7) * 12, d = (1.6 + r(n + 9) * 1.8).toFixed(2), b = (-r(n + 11) * 4).toFixed(2);
+    const pct = v => `${(v / size * 100).toFixed(0)}%`;                  // a flame-unit distance as a % of this ember
+    return `<span class="ember" style="left:${((x - rad) / 40 * 100).toFixed(1)}%;top:${((20 - rad) / 64 * 100).toFixed(1)}%;`
+      + `width:${(size / 40 * 100).toFixed(2)}%;--y0:${pct(18)};--x1:${pct(3)};--y1:${pct(-22)};animation-duration:${d}s;animation-delay:${b}s"></span>`;
   };
-  return `<svg class="flame-svg" viewBox="0 0 40 64" preserveAspectRatio="xMidYMax meet">`
-    + layer("fo", "outer", 1) + layer("fm", "mid", 2) + layer("fc", "core", 3) + (animate ? ember(4) + ember(5) : "") + `</svg>`;
+  return layer("fo", "outer", 1) + layer("fm", "mid", 2) + layer("fc", "core", 3) + (animate ? ember(4) + ember(5) : "");
 }
 
 /* Ghost-fire colour: pale teal at −1…−5, drifting to sickly green by −15. t = 0 … 1 */

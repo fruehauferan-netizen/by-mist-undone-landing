@@ -332,18 +332,40 @@ body.bmu-landing-active #board { visibility: hidden !important; }
   display: none; pointer-events: none;
 }
 .bmu-soul .flame-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* each flame layer is its own GPU layer: drawn once, then stretched and leaned (cheap) */
+.bmu-soul .flame .fl { position: absolute; inset: 0; display: block; transform-origin: 50% 96%; }
+.bmu-soul .flame .fl.is-anim { will-change: transform; animation: bmu-fl-o 1.2s ease-in-out infinite; }
+.bmu-soul .flame .fl-fm.is-anim { animation-name: bmu-fl-m; }
+.bmu-soul .flame .fl-fc.is-anim { animation-name: bmu-fl-c; }
+@keyframes bmu-fl-o {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  22% { transform: scale(.95, 1.07) skewX(-4deg); }
+  48% { transform: scale(1.04, .95) skewX(3deg); }
+  74% { transform: scale(.97, 1.05) skewX(-2deg); }
+}
+@keyframes bmu-fl-m {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  30% { transform: scale(.93, 1.1) skewX(3.5deg); }
+  58% { transform: scale(1.05, .93) skewX(-3deg); }
+  82% { transform: scale(.98, 1.04) skewX(1.5deg); }
+}
+@keyframes bmu-fl-c {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); opacity: 1; }
+  35% { transform: scale(.9, 1.12) skewX(-2.5deg); opacity: .88; }
+  65% { transform: scale(1.06, .92) skewX(2deg); opacity: 1; }
+}
 .bmu-soul .flame { will-change: transform; }
 .bmu-soul .lit .flame, .bmu-soul .ghost .flame { display: block; }
 .bmu-soul .lit .fo { fill: #e8431a; opacity: .82; }
 .bmu-soul .lit .fm { fill: #ff9a26; opacity: .95; }
 .bmu-soul .lit .fc { fill: #fff2bf; }
-.bmu-soul .lit .ember { fill: #ffb347; }
+.bmu-soul .lit .ember { background: #ffb347; }
 .bmu-soul .lit .flame { background: radial-gradient(ellipse 55% 42% at 50% 74%, rgba(255,140,30,.45), rgba(255,100,20,.12) 55%, transparent 75%); }
 /* below zero: ghost-green fire that grows taller and wilder the lower it goes */
 .bmu-soul .ghost .fo { fill: var(--g-fo, #1f8c76); opacity: .82; }
 .bmu-soul .ghost .fm { fill: var(--g-fm, #6fe6cc); opacity: .92; }
 .bmu-soul .ghost .fc { fill: var(--g-fc, #effffb); }
-.bmu-soul .ghost .ember { fill: var(--g-fm, #6fe6cc); }
+.bmu-soul .ghost .ember { background: var(--g-fm, #6fe6cc); }
 .bmu-soul .ghost .flame {
   background: radial-gradient(ellipse 55% 42% at 50% 74%, rgba(var(--g-glow, 111,230,204), .5), rgba(var(--g-glow2, 63,174,150), .14) 55%, transparent 75%);
 }
@@ -351,11 +373,14 @@ body.bmu-landing-active #board { visibility: hidden !important; }
   scale: var(--grow, 1);
   animation: bmu-ghostflame var(--speed, 3.2s) ease-in-out infinite; animation-delay: calc(var(--k) * -.37s);
 }
-.bmu-soul .ember { opacity: 0; animation: bmu-ember-rise 2s ease-out infinite; transform-box: fill-box; }
+.bmu-soul .ember {
+  position: absolute; aspect-ratio: 1; border-radius: 50%; opacity: 0; will-change: transform, opacity;
+  animation: bmu-ember-rise 2s ease-out infinite;
+}
 @keyframes bmu-ember-rise {
-  0% { opacity: 0; transform: translate(0, 18px); }
+  0% { opacity: 0; transform: translate(0, var(--y0)); }
   15% { opacity: 1; }
-  100% { opacity: 0; transform: translate(3px, -22px); }
+  100% { opacity: 0; transform: translate(var(--x1), var(--y1)); }
 }
 .bmu-soul.is-dread { z-index: 2; }
 .bmu-soul .out .cup::after { background: #0a0402; }
@@ -622,6 +647,17 @@ body.bmu-landing-active #board { visibility: hidden !important; }
 .bmu-cords .tassel-rope { fill: none; stroke-width: 15; stroke-linecap: butt; stroke-dasharray: 0 86 14; mix-blend-mode: overlay; }
 .bmu-cords .tassel { fill: none; stroke: var(--cord); stroke-width: 15; stroke-linecap: butt; stroke-dasharray: 0 86 14;
                      filter: brightness(.8); opacity: .95; }
+/* each cord is its own GPU layer: drawn once, then swung from its knot and rippled (cheap) */
+.bmu-cords > .cord-swing, .bmu-cords .cord-wave { position: absolute; inset: 0; display: block; transform-origin: var(--ox, 20%) 1%; }
+.bmu-cords .cord-wave > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bmu-cords .is-anim { will-change: transform; animation: bmu-cord-swing 5.2s ease-in-out infinite; }
+.bmu-cords .cord-wave.is-anim { animation-name: bmu-cord-wave; }
+@keyframes bmu-cord-swing { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(2.4deg); } }
+@keyframes bmu-cord-wave {
+  0%, 100% { transform: skewY(0deg) scaleX(1); }
+  35% { transform: skewY(-2.2deg) scaleX(1.035); }
+  70% { transform: skewY(1.2deg) scaleX(.975); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   #bmu-landing *, #bmu-landing *::before, #bmu-landing-front *, #bmu-landing-front *::before { animation: none !important; transition: none !important; }
