@@ -35,7 +35,10 @@ body.bmu-landing-active #board { visibility: hidden !important; }
   filter: brightness(.5) contrast(1.15) saturate(.7) sepia(.25) hue-rotate(120deg);
 }
 .bmu-has-bg .bmu-mist .f1, .bmu-has-bg .bmu-mist .f2 { display: none; }
-.bmu-bg-default .bmu-mist .bmu-bg { filter: none; }
+/* The default footage already has its colour grade built in. The tiny opacity keeps the browser from
+   handing the video to the graphics card's "overlay" fast path, which draws it in slightly different
+   colours and flips back and forth whenever a window or menu opens, making the whole page flicker. */
+.bmu-bg-default .bmu-mist .bmu-bg { filter: none; opacity: .995; }
 .bmu-bg-default .bmu-mist::after { display: none; }
 .bmu-has-bg .bmu-mist::after {     /* faint verdigris tint so the footage matches the ghost-green */
   content: ""; position: absolute; inset: 0; background: rgba(40,120,104,.45); mix-blend-mode: color;
@@ -174,7 +177,10 @@ body.bmu-landing-active #board { visibility: hidden !important; }
   --acc-eye: color-mix(in srgb, var(--pc) 70%, white);
 }
 @keyframes bmu-rise { from { opacity: 0; transform: translateY(70px) rotate(var(--tilt)); filter: blur(10px); } }
-.bmu-card:hover, .bmu-card:focus-visible { z-index: 3; }   /* no lift or zoom on hover */
+.bmu-card:hover, .bmu-card:focus-visible { z-index: 3; }
+/* Every blend on a card (paper, ink, uplight, rope, haze) mixes only with the card itself, never with whatever
+   Foundry happens to draw behind or over the page. Without this, opening a menu could change how the glows look. */
+.bmu-card { isolation: isolate; }   /* no lift or zoom on hover */
 
 /* carved crest: Georgian ogee gable with a borjgali rosette */
 /* Carved crest top (SVG from crest.js): bevel, gold inlay, relief carving, studded gold strap */
@@ -388,10 +394,9 @@ body.bmu-landing-active #board { visibility: hidden !important; }
   position: absolute; z-index: 3; pointer-events: none;
   left: -18%; right: -18%; top: -70%; bottom: -240%;
   background: radial-gradient(ellipse 55% 50% at 50% 30%,
-      rgba(var(--g-glow, 111,230,204), calc(.12 + var(--gl) * .038)) 0%,
-      rgba(var(--g-glow2, 63,174,150), calc(.05 + var(--gl) * .02)) 50%,
+      rgba(var(--g-glow, 111,230,204), calc(.08 + var(--gl) * .026)) 0%,
+      rgba(var(--g-glow2, 63,174,150), calc(.03 + var(--gl) * .014)) 50%,
       rgba(var(--g-glow2, 63,174,150), 0) 100%);
-  mix-blend-mode: screen;
 }
 .bmu-card.is-offline .bmu-soul .ghostlight, .bmu-card.is-fallen .bmu-soul .ghostlight { display: none; }
 @keyframes bmu-uplight { 0%, 100% { opacity: .85; } 35% { opacity: 1; } 60% { opacity: .7; } 80% { opacity: .95; } }

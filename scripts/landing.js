@@ -88,7 +88,7 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", async () => {
   const mod = game.modules.get(MOD);
-  if (mod) mod.api = { refresh, toggleLanding, debug, reroll, setIntegrity, getIntegrity: integrityFor };
+  if (mod) mod.api = { refresh, toggleLanding, debug, trace, reroll, setIntegrity, getIntegrity: integrityFor };
 
   if (game.user.isGM && !game.settings.get(MOD, "sceneCreated")
       && !game.scenes.some(s => s.getFlag(MOD, FLAG))) {
@@ -428,6 +428,10 @@ function fitNames(root = document.getElementById("bmu-landing-front")) {
   for (const el of root.querySelectorAll(".bmu-name, .bmu-meta")) {
     const text = el.firstElementChild;
     if (!text) continue;
+    // already fitted for this text at this width: leave it alone (re-fitting repaints every card)
+    const key = `${text.textContent}|${el.clientWidth}|${document.fonts?.status ?? ""}`;
+    if (el.dataset.fit === key) continue;
+    el.dataset.fit = key;
     el.style.fontSize = "";                       // back to the full size from CSS
     const cs = getComputedStyle(el);
     const avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
@@ -446,9 +450,12 @@ function measureStage(el = document.getElementById("bmu-landing-front")) {
   const sidebar = document.querySelector("#sidebar")?.getBoundingClientRect();
   const left = vis(controls) ? Math.max(0, controls.right + 8) : 0;
   const right = vis(sidebar) ? Math.max(0, window.innerWidth - sidebar.left + 8) : 0;
-  el.style.setProperty("--bmu-left", `${left}px`);
-  el.style.setProperty("--bmu-right", `${right}px`);
-  el.style.setProperty("--bmu-stage-w", `${Math.max(320, window.innerWidth - left - right)}px`);
+  // only touch the page when the open area actually changed; rewriting identical values still
+  // makes the browser redraw every card and its glow
+  const set = (k, v) => { if (el.style.getPropertyValue(k) !== v) el.style.setProperty(k, v); };
+  set("--bmu-left", `${left}px`);
+  set("--bmu-right", `${right}px`);
+  set("--bmu-stage-w", `${Math.max(320, window.innerWidth - left - right)}px`);
   fitNames(el);
 }
 
@@ -496,6 +503,43 @@ function startBackground(root) {
     document.addEventListener("visibilitychange", () => { if (!document.hidden && v.isConnected && !lite()) v.play().catch(() => {}); });
   }
   if (v.paused) v.play().catch(err => console.warn(`${MOD} | Background video autoplay was blocked`, err));
+}
+
+/** Console helper: game.modules.get("by-mist-undone-landing").api.trace()
+    Records for 15 seconds what changes on the page (renders, moved layers, restarted animations, class changes),
+    then prints a short report. Use it while reproducing a glitch. */
+function trace(seconds = 15) {
+  const log = [], t0 = performance.now();
+  const note = (what, detail = "") => log.push(`${((performance.now() - t0) / 1000).toFixed(2)}s  ${what}${detail ? "  " + detail : ""}`);
+  const back = document.getElementById("bmu-landing"), front = document.getElementById("bmu-landing-front");
+  const mo = new MutationObserver(recs => {
+    for (const r of recs) {
+      const tgt = r.target.id ? `#${r.target.id}` : r.target.tagName?.toLowerCase();
+      if (r.type === "attributes") note(`attribute ${r.attributeName} changed on ${tgt}`, String(r.target.getAttribute(r.attributeName) ?? "").slice(0, 80));
+      else {
+        for (const n of r.addedNodes) if (n.nodeType === 1) note(`added to ${tgt}`, n.id ? `#${n.id}` : `${n.tagName.toLowerCase()}.${[...n.classList].join(".")}`);
+        for (const n of r.removedNodes) if (n.nodeType === 1) note(`removed from ${tgt}`, n.id ? `#${n.id}` : `${n.tagName.toLowerCase()}.${[...n.classList].join(".")}`);
+      }
+    }
+  });
+  mo.observe(document.body, { childList: true, attributes: true, attributeFilter: ["class", "style"] });
+  for (const id of ["interface", "board"]) { const e = document.getElementById(id); if (e) mo.observe(e, { attributes: true, attributeFilter: ["class", "style"] }); }
+  for (const e of [back, front]) if (e) mo.observe(e, { attributes: true, attributeFilter: ["class", "style"] });
+  const onAnim = ev => note(`animation started`, `${ev.animationName} on ${ev.target.className?.baseVal ?? ev.target.className}`.slice(0, 90));
+  for (const e of [back, front]) e?.addEventListener("animationstart", onAnim, true);
+  Hooks.on("updateUser", () => note("hook updateUser"));
+  Hooks.on("updateActor", () => note("hook updateActor"));
+  const v = back?.querySelector("video");
+  const onVid = ev => note(`video ${ev.type}`);
+  for (const t of ["pause", "play", "seeking", "waiting"]) v?.addEventListener(t, onVid);
+  console.log(`${MOD} | Tracing for ${seconds}s. Reproduce the glitch now.`);
+  setTimeout(() => {
+    mo.disconnect();
+    for (const e of [back, front]) e?.removeEventListener("animationstart", onAnim, true);
+    for (const t of ["pause", "play", "seeking", "waiting"]) v?.removeEventListener(t, onVid);
+    console.log(`${MOD} | Trace report (copy this):\n` + (log.length ? log.join("\n") : "nothing changed"));
+  }, seconds * 1000);
+  return "tracing…";
 }
 
 /** Console helper: game.modules.get("by-mist-undone-landing").api.debug() */
