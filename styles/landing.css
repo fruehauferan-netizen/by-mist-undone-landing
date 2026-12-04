@@ -259,6 +259,11 @@ body.bmu-landing-active #board { visibility: hidden !important; }
 }
 .bmu-finish-paper .bmu-paper::after { background: none; }   /* pure black ink, no tint */
 .bmu-finish-talisman .bmu-paper::after { background: #3d1510; }
+/* Pre-baked ink-on-paper portrait (bake.js): the image already carries the whole look, so no filter or blending */
+.bmu-card.is-baked .bmu-paper { isolation: auto; }
+.bmu-card.is-baked .bmu-paper .bmu-face { filter: none; mix-blend-mode: normal; }
+.bmu-card.is-baked .bmu-paper::before { display: none; }
+.bmu-card.is-baked .bmu-paper::after { mix-blend-mode: normal; }
 /* edge burn sits on its own layer (::after is busy tinting the ink) */
 .bmu-finish-paper .bmu-paper .bmu-seal,
 .bmu-finish-talisman .bmu-paper .bmu-seal { display: block; }
@@ -668,6 +673,33 @@ body.bmu-landing-active #board { visibility: hidden !important; }
 /* no reaction to the mouse: cards look the same hovered or not */
 .bmu-lite .bmu-card:hover, .bmu-lite .bmu-card:focus-visible { z-index: auto; }
 .bmu-lite .bmu-card.is-offline:hover { opacity: .62; }
+/* Reduced effects also drops the costly drawing: no blend modes, no blur, no drop-shadow filters.
+   (Firefox redraws these whenever anything on screen changes, even when nothing is moving.) */
+.bmu-lite *, .bmu-lite *::before, .bmu-lite *::after { mix-blend-mode: normal !important; }
+.bmu-lite .bmu-mist::after,
+.bmu-lite .bmu-paper::before,
+.bmu-lite .bmu-cords .cord-rope, .bmu-lite .bmu-cords .tassel-rope,
+.bmu-lite .bmu-title-glow,
+.bmu-lite .bmu-soul .flame .face,
+.bmu-lite .bmu-finish-talisman .bmu-paper .bmu-seal i { display: none; }
+.bmu-lite .bmu-paper .bmu-face { mix-blend-mode: normal; }
+.bmu-lite .bmu-finish-paper .bmu-card:not(.is-baked) .bmu-paper .bmu-face { filter: grayscale(1) sepia(.35) brightness(1.05) contrast(1.2); }
+.bmu-lite .bmu-card.is-ghostlit .bmu-paper .bmu-uplight { opacity: .55; }
+.bmu-lite .bmu-title::before { filter: none; }
+.bmu-lite .bmu-title h1 {
+  filter: none;
+  text-shadow: 0 0 6px rgba(160,255,230,.55), 0 0 20px rgba(111,230,204,.45);
+}
+.bmu-lite .bmu-crest-svg,
+.bmu-lite .bmu-band i, .bmu-lite .bmu-band::before,
+.bmu-lite .bmu-plate, .bmu-lite .bmu-plate *,
+.bmu-lite .bmu-name, .bmu-lite .bmu-player, .bmu-lite .bmu-meta,
+.bmu-lite .bmu-cords .cord,
+.bmu-lite .bmu-shroud, .bmu-lite .bmu-shroud .fold,
+.bmu-lite .bmu-soul .smoke-svg, .bmu-lite .bmu-soul .smoke { filter: none; }
+.bmu-lite .bmu-flourish em { filter: grayscale(1) sepia(1) hue-rotate(115deg) saturate(1.6) brightness(1.2); }
+.bmu-lite .bmu-card.is-offline { filter: grayscale(1) sepia(1) hue-rotate(115deg) saturate(.55) brightness(.78); }
+.bmu-lite .bmu-card.is-fallen.is-offline { filter: brightness(.85); }
 .bmu-lite .bmu-mist i { width: 100%; left: 0; }
 
 /* ---------- DEAD: snuffed lamps, a white shroud, cut cords, a cracked coin ---------- */

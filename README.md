@@ -31,7 +31,7 @@ Once Integrity drops below 0, the green flames light the card: a teal-to-green g
 
 ## Reduced effects (slow computers)
 Each player can switch this on for their own computer only: **Game Settings → Configure Settings → By Mist Undone → Reduced effects**. It's off by default.
-With it on, the landing page is frozen: a still mist picture instead of the video, steady flames and glows, still cords, nothing floating, pulsing or fading, and cards don't react when the mouse is over them. Everything looks the same, it just doesn't move. Integrity colours still change as usual.
+With it on, the landing page is frozen and drawn the cheap way (no blend modes, blur or shadow filters, which Firefox in particular is slow at): a still mist picture instead of the video, steady flames and glows, still cords, nothing floating, pulsing or fading, and cards don't react when the mouse is over them. Everything looks the same, it just doesn't move. Integrity colours still change as usual.
 
 Each time Foundry loads, a window asks whether to use Full or Reduced effects on that computer. Tick *Don't ask again* to stop it; turn it back on with *Ask about reduced effects at start-up* in module settings.
 
@@ -64,6 +64,8 @@ By default every character gets their own carved top and gold medallion, picked 
 
 ## Portraits
 The *Portrait finish* setting gives portraits a texture: **Ink on beige paper** (the default) turns the art into black-and-white ink on beige paper. **Painted on wood** lets the grain show through. **Talisman** inks the art in dark red-brown on golden-yellow paper and adds a red seal stamp carrying the character's symbol. **None** shows the original image. Paper and Talisman work best with art on a light or mid-tone background; very dark art comes out mostly ink.
+
+The ink-on-paper look is worked out once per portrait when the landing page loads and shown as a plain image, so it costs nothing to keep on screen. Art hosted on another website can't be processed this way and keeps the live effect.
 
 Portraits are always shown square and cropped to the centre. Crop each character's art to a square first so nothing important gets cut off.
 

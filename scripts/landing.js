@@ -4,6 +4,7 @@
  */
 import { buildOverlay, CRESTS, SYMBOLS, CLASS_SYMBOLS } from "./render.js";
 import "./cropper.js";
+import { bakedFor, requestBake } from "./bake.js";
 import "./lite-prompt.js";
 
 const MOD = "by-mist-undone-landing";
@@ -332,10 +333,28 @@ async function setIntegrity(actor, value) {
   if (current !== v) await actor.setFlag(MOD, "integrity", v);
 }
 
+/* Paper-fibre tile size relative to the portrait (background-size: card width × .9). Measured from the page. */
+let fibreRatio = 1.1;
+function measureFibreRatio(front) {
+  const card = front?.querySelector(".bmu-card"), paper = card?.querySelector(".bmu-paper");
+  if (card?.offsetWidth && paper?.offsetWidth) fibreRatio = Math.round(card.offsetWidth * .9 / paper.offsetWidth * 20) / 20;
+}
+
+/** Start baking any ink-on-paper portraits that aren't ready yet; re-render when they are. */
+function bakePortraits(cast) {
+  if (game.settings.get(MOD, "finish") !== "paper") return;
+  const tex = `${ASSETS}/tex-paper.webp`;
+  for (const m of cast) {
+    if (m.img && bakedFor(m.img, fibreRatio) === undefined) requestBake(m.img, fibreRatio, tex).then(fresh => { if (fresh) refresh(); });
+  }
+}
+
 function getCast() {
   const actors = getCastActors();
   const designs = designsFor(actors);
+  const paper = game.settings.get(MOD, "finish") === "paper";
   return actors.map(a => ({
+    baked: paper && !isDefaultImg(a.img) ? (bakedFor(a.img, fibreRatio) ?? null) : null,
     crest: designs.get(a.id)?.crest,
     symbol: designs.get(a.id)?.symbol,
     id: a.id,
@@ -680,6 +699,7 @@ function renderInner() {
     return;
   }
   const el = overlayEl();
+  const castNow = getCast();
   const { className, backHtml, frontHtml } = buildOverlay({
     title: game.settings.get(MOD, "title"),
     showPlayers: game.settings.get(MOD, "showPlayers"),
@@ -692,7 +712,7 @@ function renderInner() {
     assetBase: new URL(ASSETS, document.baseURI).href.replace(/\/$/, ""),
     isGM: game.user.isGM,
     lite: !!game.settings.get(MOD, "reducedEffects"),
-    cast: getCast()
+    cast: castNow
   });
   // Keep the playing background video across re-renders so the loop doesn't restart.
   const front = frontEl();
@@ -711,6 +731,8 @@ function renderInner() {
         && oldBg.hasAttribute("autoplay") === newBg.hasAttribute("autoplay")) newBg.replaceWith(oldBg);
   }
   patchFront(front, frontHtml);
+  measureFibreRatio(front);
+  bakePortraits(castNow);
   syncAnimations(el);
   syncAnimations(front);
   watchLayers(el, front);

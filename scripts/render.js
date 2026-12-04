@@ -240,7 +240,7 @@ function corrupt(hex, gl, hollow) {
 
 function card(m, i, o) {
   const state = m.state ?? "alive";
-  const img = m.img || `${o.assetBase}/silhouette.svg`;
+  const img = m.baked || m.img || `${o.assetBase}/silhouette.svg`;
   const presence = m.online ? "is-online" : "is-offline";
   const player = o.showPlayers && m.player ? `<p class="bmu-player">Played by ${esc(m.player)}</p>` : "";
   const meta = m.meta ? `<p class="bmu-meta"><span>${esc(m.meta)}</span></p>` : "";
@@ -256,7 +256,7 @@ function card(m, i, o) {
   const color = dead ? corrupt(baseColor ?? "#d9902f", 14, 10) : gl ? corrupt(baseColor ?? "#d9902f", gl, hollow) : baseColor;
   const symbol = validSymbol(m.symbol) ? m.symbol : "borjgali";
   return `
-  <article class="bmu-card ${presence} is-${state} bmu-crest-${crest}${color ? " has-pc" : ""}${hollow ? " is-hollow" : ""}${gl ? " is-ghostlit" : ""}${m.img ? "" : " is-placeholder"}"
+  <article class="bmu-card ${presence} is-${state} bmu-crest-${crest}${color ? " has-pc" : ""}${hollow ? " is-hollow" : ""}${gl ? " is-ghostlit" : ""}${m.img ? "" : " is-placeholder"}${m.baked ? " is-baked" : ""}"
            data-actor-id="${esc(m.id)}" tabindex="0"
            style="--i:${i};--tilt:${tiltFor(m.id)}deg${color ? `;--pc:${color}` : ""};--sym:url('${o.assetBase}/symbols/${symbol}.svg');--wx:${hashPct(m.id, 7)}%;--wy:${hashPct(m.id, 13)}%;--st:${((hashPct(m.id, 29) - 50) / 33).toFixed(2)}deg;--depth:${hollow};--gl:${gl};${ghostColors(hollow / 10)}"
            aria-label="${esc(m.name)}${m.online ? " (online)" : ""}">
