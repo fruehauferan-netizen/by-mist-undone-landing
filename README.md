@@ -65,6 +65,13 @@ The *Portrait finish* setting gives portraits a texture: **Ink on beige paper** 
 
 Portraits are always shown square and cropped to the centre. Crop each character's art to a square first so nothing important gets cut off.
 
+## Square portraits
+Portraits on the cards are square, so the module keeps Character portraits square.
+- When someone sets a portrait that isn't square on a Character, a crop window opens for them. They drag the square over the face (scroll or drag the corner to resize) and click **Crop & save**. The square image is saved to `Data/bmu-portraits/<world>/` and becomes the portrait.
+- **Cancel** puts the previous portrait back.
+- Players without Foundry's *Upload New Files* permission can still crop: their browser sends the square to the GM's browser, which saves it. A GM has to be logged in for that; otherwise the player gets a message and the portrait stays as it is.
+- Turn it off with *Square portrait crop* in module settings.
+
 ## Customising
 - **Background**: a looping mist video by default. You can pick any other image or video in module settings, or clear the setting to use the built-in drifting fog instead.
 - **Title**: module settings.

@@ -3,6 +3,7 @@
  * Shows drifting mist plus a live cast of Character actors on any scene flagged as a landing scene.
  */
 import { buildOverlay, CRESTS, SYMBOLS, CLASS_SYMBOLS } from "./render.js";
+import "./cropper.js";
 
 const MOD = "by-mist-undone-landing";
 const FLAG = "landing";
