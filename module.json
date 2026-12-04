@@ -2,7 +2,7 @@
   "id": "by-mist-undone-landing",
   "title": "By Mist Undone — Landing Page",
   "description": "A landing-page scene for By Mist Undone: drifting mist, a D&D-style title, and a live cast of your Character actors on Georgian-carved totem cards that light up when the player is online and fade to ghosts when they're away.",
-  "version": "3.12.3",
+  "version": "3.12.4",
   "url": "https://github.com/fruehauferan-netizen/by-mist-undone-landing",
   "manifest": "https://raw.githubusercontent.com/fruehauferan-netizen/by-mist-undone-landing/main/module.json",
   "download": "https://raw.githubusercontent.com/fruehauferan-netizen/by-mist-undone-landing/main/module.zip",

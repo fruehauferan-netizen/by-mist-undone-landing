@@ -585,36 +585,11 @@ body.bmu-landing-active #board { visibility: hidden !important; }
   opacity: .62;
   filter: grayscale(1) sepia(1) hue-rotate(115deg) saturate(.55) brightness(.78)
           drop-shadow(0 0 18px rgba(111,230,204,.35));
-  will-change: transform;
-  animation: bmu-rise 1.2s cubic-bezier(.2,.8,.2,1) backwards, bmu-float 7s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 120ms + 250ms), calc(var(--i) * -1.3s);
+  animation: bmu-rise 1.2s cubic-bezier(.2,.8,.2,1) backwards;
+  animation-delay: calc(var(--i) * 120ms + 250ms);
 }
 .bmu-card.is-offline .bmu-uplight, .bmu-card.is-offline .ghost .flame { animation: none !important; }
-@keyframes bmu-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
-.bmu-card.is-offline .bmu-haze {
-  display: block; position: absolute; inset: -6% -10%; pointer-events: none; border-radius: 20px;
-  overflow: hidden; opacity: .6; mix-blend-mode: screen;
-  -webkit-mask: radial-gradient(ellipse at center, #000 30%, transparent 75%);
-          mask: radial-gradient(ellipse at center, #000 30%, transparent 75%);
-}
-/* two fog sheets slide past (moved, not repainted), by whole tiles so the loop is seamless */
-.bmu-card.is-offline .bmu-haze::before,
-.bmu-card.is-offline .bmu-haze::after {
-  content: ""; position: absolute; will-change: transform; backface-visibility: hidden;
-  animation: linear infinite;
-}
-.bmu-card.is-offline .bmu-haze::before {
-  top: -260px; bottom: 0; left: -520px; right: 0;
-  background: url("../assets/fog-c.webp") 0 0 / 260px repeat;
-  animation-name: bmu-haze-a; animation-duration: 42s;
-}
-.bmu-card.is-offline .bmu-haze::after {
-  top: 0; bottom: 0; left: 0; right: -420px;
-  background: url("../assets/fog-a.webp") 0 0 / 420px repeat;
-  animation-name: bmu-haze-b; animation-duration: 42s;
-}
-@keyframes bmu-haze-a { from { transform: translate3d(0,0,0); } to { transform: translate3d(520px,260px,0); } }
-@keyframes bmu-haze-b { from { transform: translate3d(0,0,0); } to { transform: translate3d(-420px,0,0); } }
+/* offline cards hold still and sit clear of fog; only the background mist moves */
 .bmu-card.is-offline:hover { opacity: .85; }
 
 /* ---------- fallen / dying ---------- */
@@ -634,7 +609,6 @@ body.bmu-landing-active #board { visibility: hidden !important; }
 
 /* After the first render, don't replay the entrance when players join/leave or actors change. */
 .bmu-settled .bmu-card { animation: none; }
-.bmu-settled .bmu-card.is-offline { animation: bmu-float 7s ease-in-out infinite; animation-delay: calc(var(--i) * -1.3s); }
 
 /* ---------- talisman cords ---------- */
 .bmu-cords {
