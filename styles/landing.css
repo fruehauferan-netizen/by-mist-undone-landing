@@ -53,7 +53,7 @@ body.bmu-landing-active #board { visibility: hidden !important; }
 .bmu-mist .f2 { width: calc(100% + 1900px); left: -1900px; background-image: url("../assets/fog-b.webp"); background-size: 1900px; opacity: .45; animation-name: bmu-drift-1900; animation-duration: 210s; animation-direction: reverse; }
 .bmu-mist .f3 { width: calc(100% + 900px);  left: -900px;  background-image: url("../assets/fog-c.webp"); background-size: 900px;  opacity: .30; animation-name: bmu-drift-900; animation-duration: 90s; }
 .bmu-mist .f4 {
-  inset: 0; height: auto; width: auto; animation: bmu-pulse 14s ease-in-out infinite alternate;
+  inset: 0; height: auto; width: auto; animation: none; opacity: .9;   /* steady, no pulse */
   background:
     radial-gradient(ellipse at 50% 108%, rgba(111,230,204,.20), transparent 55%),
     radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,.75) 100%);
@@ -81,7 +81,7 @@ body.bmu-landing-active #board { visibility: hidden !important; }
   content: ""; position: absolute; left: 50%; top: 58%; width: min(70vw, 1100px); height: 9vw;
   transform: translate(-50%, -50%); border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(111,230,204,.28), rgba(31,107,92,.12) 45%, transparent 70%);
-  filter: blur(18px); animation: bmu-haze-pulse 6s ease-in-out infinite;
+  filter: blur(18px); opacity: .85;   /* steady, no pulse */
 }
 @keyframes bmu-haze-pulse { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
 .bmu-title h1 {
@@ -97,7 +97,7 @@ body.bmu-landing-active #board { visibility: hidden !important; }
   font-family: "BMU Display", serif; font-weight: 900;
   font-size: clamp(36px, min(5.4vw, 9vh), 112px); letter-spacing: .04em; line-height: 1.05;
   color: #7ff0d4; filter: blur(14px);
-  opacity: .45; animation: bmu-title-pulse 6s ease-in-out infinite; will-change: opacity;
+  opacity: .65;   /* steady, no pulse */
 }
 .bmu-title h1 { z-index: 1; }
 @keyframes bmu-title-pulse { 0%, 100% { opacity: .35; } 50% { opacity: .95; } }
