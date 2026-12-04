@@ -589,7 +589,31 @@ body.bmu-landing-active #board { visibility: hidden !important; }
   animation-delay: calc(var(--i) * 120ms + 250ms);
 }
 .bmu-card.is-offline .bmu-uplight, .bmu-card.is-offline .ghost .flame { animation: none !important; }
-/* offline cards hold still and sit clear of fog; only the background mist moves */
+/* offline cards hold still; fog drifts across them */
+.bmu-card.is-offline .bmu-haze {
+  display: block; position: absolute; inset: -6% -10%; pointer-events: none; border-radius: 20px;
+  overflow: hidden; opacity: .6; mix-blend-mode: screen;
+  -webkit-mask: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+          mask: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+/* two fog sheets slide past (moved, not repainted), by whole tiles so the loop is seamless */
+.bmu-card.is-offline .bmu-haze::before,
+.bmu-card.is-offline .bmu-haze::after {
+  content: ""; position: absolute; will-change: transform; backface-visibility: hidden;
+  animation: linear infinite;
+}
+.bmu-card.is-offline .bmu-haze::before {
+  top: -260px; bottom: 0; left: -520px; right: 0;
+  background: url("../assets/fog-c.webp") 0 0 / 260px repeat;
+  animation-name: bmu-haze-a; animation-duration: 42s;
+}
+.bmu-card.is-offline .bmu-haze::after {
+  top: 0; bottom: 0; left: 0; right: -420px;
+  background: url("../assets/fog-a.webp") 0 0 / 420px repeat;
+  animation-name: bmu-haze-b; animation-duration: 42s;
+}
+@keyframes bmu-haze-a { from { transform: translate3d(0,0,0); } to { transform: translate3d(520px,260px,0); } }
+@keyframes bmu-haze-b { from { transform: translate3d(0,0,0); } to { transform: translate3d(-420px,0,0); } }
 .bmu-card.is-offline:hover { opacity: .85; }
 
 /* ---------- fallen / dying ---------- */
