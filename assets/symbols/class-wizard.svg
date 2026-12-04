@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="44" cy="38" r="62">
+<stop offset="0" stop-color="#ffe7a6"/><stop offset="0.5" stop-color="#d9a24a"/><stop offset="1" stop-color="#7a4718"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="url(#g)" stroke-width="3"/>
+<path d="M50,44 C42,38 30,37 18,40 L18,74 C30,71 42,72 50,78 Z" fill="url(#g)" stroke="#3a1f0a" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M50,44 C58,38 70,37 82,40 L82,74 C70,71 58,72 50,78 Z" fill="url(#g)" stroke="#3a1f0a" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M24,48 C32,46 40,47 45,50 M24,56 C32,54 40,55 45,58 M24,64 C32,62 40,63 45,66 M76,48 C68,46 60,47 55,50 M76,56 C68,54 60,55 55,58 M76,64 C68,62 60,63 55,66" fill="none" stroke="#3a1f0a" stroke-width="1.1" stroke-linecap="round"/>
+<path d="M50.00,12.00 L52.94,19.95 L61.41,20.29 L54.76,25.55 L57.05,33.71 L50.00,29.00 L42.95,33.71 L45.24,25.55 L38.59,20.29 L47.06,19.95Z" fill="url(#g)" stroke="#3a1f0a" stroke-width="0.8" stroke-linejoin="round"/></svg>

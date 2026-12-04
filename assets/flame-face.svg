@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 60">
+  <defs><filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.3"/></filter></defs>
+  <g fill="#052019" filter="url(#s)">
+    <!-- sunken, uneven eye hollows that drip downward -->
+    <path d="M10,17 C12,14 17,15 17,19 C17,24 15,30 13,33 C12,28 9,23 10,17 Z"/>
+    <path d="M30,18 C28,15 23,15.5 23,19.5 C23.5,23 24.5,27 26,29 C27.5,25 31,22 30,18 Z"/>
+    <!-- long, stretched, crooked mouth -->
+    <path d="M17,38 C19,36 23,36.5 24,39 C25,46 23.5,54 20.5,58 C18,53 16,45 17,38 Z"/>
+  </g>
+</svg>

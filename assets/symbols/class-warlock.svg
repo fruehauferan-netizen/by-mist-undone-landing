@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="44" cy="38" r="62">
+<stop offset="0" stop-color="#ffe7a6"/><stop offset="0.5" stop-color="#d9a24a"/><stop offset="1" stop-color="#7a4718"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="url(#g)" stroke-width="3"/>
+<path fill-rule="evenodd" d="M14,50 C26,32 38,26 50,26 C62,26 74,32 86,50 C74,68 62,74 50,74 C38,74 26,68 14,50 Z
+M50,66 C59,66 66,59 66,50 C66,41 59,34 50,34 C41,34 34,41 34,50 C34,59 41,66 50,66 Z" fill="url(#g)" stroke="#3a1f0a" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M50,38 C53,44 53,56 50,62 C47,56 47,44 50,38 Z" fill="url(#g)" stroke="#3a1f0a" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M50,18 V10 M30,24 L25,17 M70,24 L75,17" fill="none" stroke="url(#g)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></svg>

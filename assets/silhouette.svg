@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+  <defs>
+    <radialGradient id="g" cx="0.5" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#3c5652"/>
+      <stop offset="1" stop-color="#0d1514"/>
+    </radialGradient>
+    <linearGradient id="m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.5" stop-color="#cfe0da" stop-opacity="0"/>
+      <stop offset="1" stop-color="#cfe0da" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="400" fill="url(#g)"/>
+  <!-- hooded figure -->
+  <path d="M150 70 C 98 70 78 118 80 168 C 82 205 92 230 98 246 C 60 262 30 300 22 400 L 278 400 C 270 300 240 262 202 246 C 208 230 218 205 220 168 C 222 118 202 70 150 70 Z" fill="#060a0a"/>
+  <path d="M150 112 C 118 112 106 142 108 172 C 110 200 128 222 150 222 C 172 222 190 200 192 172 C 194 142 182 112 150 112 Z" fill="#020404"/>
+  <ellipse cx="134" cy="170" rx="7" ry="3" fill="#6fe6cc" opacity="0.85"/>
+  <ellipse cx="166" cy="170" rx="7" ry="3" fill="#6fe6cc" opacity="0.85"/>
+  <rect width="300" height="400" fill="url(#m)"/>
+</svg>
