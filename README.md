@@ -31,7 +31,9 @@ Once Integrity drops below 0, the green flames light the card: a teal-to-green g
 
 ## Reduced effects (slow computers)
 Each player can switch this on for their own computer only: **Game Settings → Configure Settings → By Mist Undone → Reduced effects**. It's off by default.
-With it on, the landing page is frozen: a still mist picture instead of the video, steady flames and glows, still cords, nothing floating or pulsing. Everything looks the same, it just doesn't move. Integrity colours still change as usual.
+With it on, the landing page is frozen: a still mist picture instead of the video, steady flames and glows, still cords, nothing floating, pulsing or fading, and cards don't react when the mouse is over them. Everything looks the same, it just doesn't move. Integrity colours still change as usual.
+
+Each time Foundry loads, a window asks whether to use Full or Reduced effects on that computer. Tick *Don't ask again* to stop it; turn it back on with *Ask about reduced effects at start-up* in module settings.
 
 ## Integrity (soul lamps)
 Each card has a row of brass soul lamps under the portrait. Every character starts at 5 Integrity.

@@ -4,6 +4,7 @@
  */
 import { buildOverlay, CRESTS, SYMBOLS, CLASS_SYMBOLS } from "./render.js";
 import "./cropper.js";
+import "./lite-prompt.js";
 
 const MOD = "by-mist-undone-landing";
 const FLAG = "landing";
@@ -75,7 +76,7 @@ Hooks.once("init", () => {
   });
   game.settings.register(MOD, "reducedEffects", {
     name: "Reduced effects (for slower computers)",
-    hint: "Only changes this computer. Freezes the landing page: still mist, steady flames and glows, nothing moving. Use it if the landing page is slow or makes your laptop struggle.",
+    hint: "Only changes this computer. Freezes the landing page: still mist, steady flames and glows, nothing moving or reacting to the mouse. Use it if the landing page is slow or makes your laptop struggle.",
     scope: "client", config: true, type: Boolean, default: false, onChange: rerender
   });
   game.settings.register(MOD, "sceneCreated", {

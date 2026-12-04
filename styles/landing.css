@@ -652,7 +652,10 @@ body.bmu-landing-active #board { visibility: hidden !important; }
 }
 
 /* ---------- Reduced effects (per-player setting): nothing moves, everything is drawn once ---------- */
-.bmu-lite *, .bmu-lite *::before, .bmu-lite *::after { animation: none !important; will-change: auto !important; }
+.bmu-lite *, .bmu-lite *::before, .bmu-lite *::after { animation: none !important; transition: none !important; will-change: auto !important; }
+/* no reaction to the mouse: cards look the same hovered or not */
+.bmu-lite .bmu-card:hover, .bmu-lite .bmu-card:focus-visible { z-index: auto; }
+.bmu-lite .bmu-card.is-offline:hover { opacity: .62; }
 .bmu-lite .bmu-mist i { width: 100%; left: 0; }
 
 /* ---------- DEAD: snuffed lamps, a white shroud, cut cords, a cracked coin ---------- */
@@ -718,7 +721,7 @@ body.bmu-landing-active #board { visibility: hidden !important; }
 }
 
 /* ---------- square portrait cropper ---------- */
-#bmu-cropper {
+#bmu-cropper, #bmu-lite-prompt {
   position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center;
   background: rgba(0,0,0,.72);
 }
@@ -742,3 +745,16 @@ body.bmu-landing-active #board { visibility: hidden !important; }
 #bmu-cropper footer { display: flex; justify-content: flex-end; gap: 8px; }
 #bmu-cropper footer button { width: auto; padding: 4px 16px; }
 #bmu-cropper .bmu-crop-primary { background: #8a6a3a; color: #fff; border-color: #f4d27a; }
+
+/* start-up "reduced effects?" prompt, same look as the cropper */
+#bmu-lite-prompt .bmu-crop-box {
+  max-width: min(92vw, 520px); padding: 16px 18px; border-radius: 8px;
+  background: #1b130c; border: 1px solid #8a6a3a; color: #f1e4c8; box-shadow: 0 10px 40px #000;
+  display: flex; flex-direction: column; gap: 10px; font-family: var(--font-primary, sans-serif);
+}
+#bmu-lite-prompt header { font-size: 18px; font-weight: 700; }
+#bmu-lite-prompt p { margin: 0; font-size: 13px; line-height: 1.45; opacity: .85; }
+#bmu-lite-prompt .bmu-lite-ask { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+#bmu-lite-prompt footer { display: flex; justify-content: flex-end; gap: 8px; }
+#bmu-lite-prompt footer button { width: auto; padding: 4px 16px; }
+#bmu-lite-prompt .bmu-crop-primary { background: #8a6a3a; color: #fff; border-color: #f4d27a; }
