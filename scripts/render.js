@@ -152,8 +152,11 @@ function soulRow(value, isGM, seed = 0, animate = true, dead = false) {
     const face = animate && state === "ghost" && ghosts > 0 ? `<b class="face"></b>` : "";
     html += `<span class="lamp ${state}" style="--k:${k}"><i class="flame">${fire}${face}</i><b class="cup"></b></span>`;
   }
-  const down = isGM ? `<button type="button" class="soul-btn" data-integrity="-1" title="Lower Integrity">−</button>` : "";
-  const up = isGM ? `<button type="button" class="soul-btn" data-integrity="1" title="Raise Integrity">+</button>` : "";
+  // GM controls: ±1 on top, ±5 underneath
+  const down = isGM ? `<span class="soul-btns"><button type="button" class="soul-btn" data-integrity="-1" title="Lower Integrity by 1">−</button>`
+    + `<button type="button" class="soul-btn is-five" data-integrity="-5" title="Lower Integrity by 5">−5</button></span>` : "";
+  const up = isGM ? `<span class="soul-btns"><button type="button" class="soul-btn" data-integrity="1" title="Raise Integrity by 1">+</button>`
+    + `<button type="button" class="soul-btn is-five" data-integrity="5" title="Raise Integrity by 5">+5</button></span>` : "";
   const count = isGM ? `<span class="soul-count">${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v)}</span>` : "";
   if (dead) return `<div class="bmu-soul is-snuffed" aria-label="Integrity" style="--lamps:${lamps}">${down}<span class="lamps">${html}</span>${count}${up}</div>`;
   return `<div class="bmu-soul${neg ? " is-negative" : ""}${dead ? " is-snuffed" : ""}${dread ? " is-dread" : ""}" aria-label="Integrity"`

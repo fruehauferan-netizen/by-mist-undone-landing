@@ -29,11 +29,11 @@ Everything on a dead card drains to grey (wood, crest, lamps, braid gold, namepl
 ## Ghost-light
 Once Integrity drops below 0, the green flames light the card: a teal-to-green glow rises up the portrait and spills onto the wood, the braid and the top of the nameplate. It grows stronger with every point lost. The player's colour (portrait frame, braid, cords and card glow) is slowly corrupted toward the same green, and a green halo gathers around the talisman. Offline and dead cards don't show it.
 
-## Reduced effects (slow computers)
-Each player can switch this on for their own computer only: **Game Settings → Configure Settings → By Mist Undone → Reduced effects**. It's off by default.
+## Simple and advanced graphics
+The landing page starts in **simple graphics** (Reduced effects) on every computer. Each player can opt in to the animated **advanced graphics** for their own computer only: **Game Settings → Configure Settings → By Mist Undone → Reduced effects** (untick it).
 With it on, the landing page is frozen and drawn the cheap way (no blend modes, blur or shadow filters, which Firefox in particular is slow at): a still mist picture instead of the video, steady flames and glows, still cords, nothing floating, pulsing or fading, and cards don't react when the mouse is over them. Everything looks the same, it just doesn't move. Integrity colours still change as usual.
 
-Each time Foundry loads, a window asks whether to use Full or Reduced effects on that computer. Tick *Don't ask again* to stop it; turn it back on with *Ask about reduced effects at start-up* in module settings.
+Each time Foundry loads, a window offers the choice between simple and advanced graphics, with tips for stuttering (turn on hardware acceleration; Chromium-based browsers or the Foundry desktop app run better than Firefox). Tick *Don't ask again* to stop it; turn it back on with *Ask about graphics at start-up* in module settings.
 
 ## Integrity (soul lamps)
 Each card has a row of brass soul lamps under the portrait. Every character starts at 5 Integrity.
@@ -41,10 +41,10 @@ Each card has a row of brass soul lamps under the portrait. Every character star
 - At 0 every lamp is out.
 - −1 to −5: the lamps relight one by one with pale teal ghost fire.
 - −6 to −15: all five burn and grow steadily creepier. The fire drifts from teal to sickly green, the flames get taller and wilder and lean toward the mist, and their light creeps up the portrait. From −10, hollow ghost faces surface in the fire, more often the lower it goes. It peaks at −15.
-- Integrity runs from −15 to +5. It can't go past either end.
+- Integrity runs from −15 to +99. Above 5 nothing changes on the card (five lit lamps); the higher number is for the GM's bookkeeping and shows only on the GM's screen.
 - Reaching −15 marks the character Dead (Foundry's Dead status on their token and sheet). Pressing + from −15 removes Dead and sets Integrity back to −14.
-- Everyone sees every character's lamps. Nobody sees a number, except the GM: a small brass tag with the exact value appears while the GM's pointer is on − or +.
-- Only the GM can change it: hover a card's lamps and use the − and + buttons. From a macro you can also run
+- Everyone sees every character's lamps. Nobody sees a number, except the GM: a small brass tag with the exact value appears while the GM's pointer is on any of the buttons.
+- Only the GM can change it: hover a card's lamps and use the buttons: − and + change it by 1, −5 and +5 underneath change it by 5. From a macro you can also run
   `game.modules.get("by-mist-undone-landing").api.setIntegrity(actor, value)`.
 
 ## Nameplate engraving
@@ -68,13 +68,6 @@ The *Portrait finish* setting gives portraits a texture: **Ink on beige paper** 
 The ink-on-paper look is worked out once per portrait when the landing page loads and shown as a plain image, so it costs nothing to keep on screen. Art hosted on another website can't be processed this way and keeps the live effect.
 
 Portraits are always shown square and cropped to the centre. Crop each character's art to a square first so nothing important gets cut off.
-
-## Square portraits
-Portraits on the cards are square, so the module keeps Character portraits square.
-- When someone sets a portrait that isn't square on a Character, a crop window opens for them. They drag the square over the face (scroll or drag the corner to resize) and click **Crop & save**. The square image is saved to `Data/bmu-portraits/<world>/` and becomes the portrait.
-- **Cancel** puts the previous portrait back.
-- Players without Foundry's *Upload New Files* permission can still crop: their browser sends the square to the GM's browser, which saves it. A GM has to be logged in for that; otherwise the player gets a message and the portrait stays as it is.
-- Turn it off with *Square portrait crop* in module settings.
 
 ## Customising
 - **Background**: a looping mist video by default. You can pick any other image or video in module settings, or clear the setting to use the built-in drifting fog instead.

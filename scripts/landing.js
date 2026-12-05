@@ -3,7 +3,6 @@
  * Shows drifting mist plus a live cast of Character actors on any scene flagged as a landing scene.
  */
 import { buildOverlay, CRESTS, SYMBOLS, CLASS_SYMBOLS } from "./render.js";
-import "./cropper.js";
 import { bakedFor, requestBake } from "./bake.js";
 import "./lite-prompt.js";
 
@@ -78,7 +77,7 @@ Hooks.once("init", () => {
   game.settings.register(MOD, "reducedEffects", {
     name: "Reduced effects (for slower computers)",
     hint: "Only changes this computer. Freezes the landing page: still mist, steady flames and glows, nothing moving or reacting to the mouse. Use it if the landing page is slow or makes your laptop struggle.",
-    scope: "client", config: true, type: Boolean, default: false, onChange: rerender
+    scope: "client", config: true, type: Boolean, default: true, onChange: rerender
   });
   game.settings.register(MOD, "sceneCreated", {
     scope: "world", config: false, type: Boolean, default: false
@@ -309,7 +308,7 @@ function integrityFor(actor) {
 }
 
 const INTEGRITY_FLOOR = 15;   // lowest is −15; reaching it marks the character Dead
-const INTEGRITY_CAP = 5;      // highest is +5
+const INTEGRITY_CAP = 99;     // highest is +99 (lamps show at most 5; the rest is GM-only bookkeeping)
 
 function isDead(actor) { return !!actor?.statuses?.has("dead"); }
 
@@ -319,7 +318,7 @@ async function markDead(actor, dead) {
   catch (err) { console.warn(`${MOD} | Could not ${dead ? "mark" : "unmark"} ${actor.name} as dead`, err); }
 }
 
-/** GM only: set a character's Integrity. It stays between −15 and +5.
+/** GM only: set a character's Integrity. It stays between −15 and +99.
     Reaching −15 marks the character Dead; pressing + from there removes Dead and goes back to −14. */
 async function setIntegrity(actor, value) {
   if (!game.user.isGM || !actor) return;

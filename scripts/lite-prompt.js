@@ -1,13 +1,14 @@
 /**
  * By Mist Undone — start-up prompt for Reduced effects
- * Each time Foundry loads, asks this computer whether to use Reduced effects, until "Don't ask again" is ticked.
+ * Each time Foundry loads, offers this computer the advanced (animated) graphics, until "Don't ask again" is ticked.
+ * Simple graphics (Reduced effects) is the default; players opt in to advanced.
  */
 const MOD = "by-mist-undone-landing";
 
 Hooks.once("init", () => {
   game.settings.register(MOD, "askReduced", {
-    name: "Ask about reduced effects at start-up",
-    hint: "Only changes this computer. Shows a question each time Foundry loads asking whether to use Reduced effects.",
+    name: "Ask about graphics at start-up",
+    hint: "Only changes this computer. Each time Foundry loads, asks whether to use simple or advanced graphics on the landing page.",
     scope: "client", config: true, type: Boolean, default: true
   });
 });
@@ -24,13 +25,14 @@ function showPrompt() {
   wrap.id = "bmu-lite-prompt";
   wrap.innerHTML = `
     <div class="bmu-crop-box" role="dialog" aria-modal="true" aria-labelledby="bmu-lite-h">
-      <header id="bmu-lite-h">By Mist Undone: reduced effects?</header>
-      <p>Reduced effects freezes the landing page: a still mist picture, steady flames and glows, and nothing moving or reacting to the mouse. It looks the same, just still. Use it if the page is slow or your computer struggles.</p>
-      <p>Currently: <b>${on ? "Reduced effects" : "Full effects"}</b>. You can change this later in Configure Settings.</p>
+      <header id="bmu-lite-h">By Mist Undone: graphics</header>
+      <p>The landing page uses <b>simple graphics</b> by default: everything is drawn, but nothing moves. <b>Advanced graphics</b> adds the moving mist, flickering flames, swaying cords and glows. It needs a capable computer and graphics card.</p>
+      <p><b>Stuttering or low frame rate?</b> Check that hardware (graphics) acceleration is turned on in your browser settings. Foundry also runs noticeably better in a Chromium-based browser (Chrome, Edge, Brave, Opera) or the Foundry desktop app than in Firefox.</p>
+      <p>Currently: <b>${on ? "Simple graphics" : "Advanced graphics"}</b>. You can change this later in Configure Settings → By Mist Undone → Reduced effects.</p>
       <label class="bmu-lite-ask"><input type="checkbox"> Don't ask again on this computer</label>
       <footer>
-        <button type="button" data-lite="0">Full effects</button>
-        <button type="button" data-lite="1">Reduced effects</button>
+        <button type="button" data-lite="1">Simple graphics</button>
+        <button type="button" data-lite="0">Advanced graphics</button>
       </footer>
     </div>`;
   document.body.appendChild(wrap);
